@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+/*
+ * The single source of truth for colour is components/shared/design-system/tokens.ts.
+ * These variables mirror it for the few places that need raw CSS (scrollbars,
+ * body background, selection). Nothing here should introduce a colour that is
+ * not in that file.
+ *
+ * The previous "government paper" theme — cream background, noise texture,
+ * Playfair serif headings, sticky notes, rubber stamps, watermarks, ruled
+ * paper — has been removed outright, not layered over.
+ */
+
+:root {
+  --bg: #F4F4EF;
+  --surface: #FFFFFF;
+  --surface-muted: #F3F3EE;
+  --border: #E5E5E0;
+  --divider: #F0F0EA;
+  --ink: #18181B;
+  --ink-soft: #6B7280;
+  --ink-faint: #9CA3AF;
+  --accent: #D7FD44;
+  --accent-deep: #C3EB30;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Headings carry the display weight; there is no serif in this system. */
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+/* Scrollbars: thin, on the muted surface. */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #DCDCD5;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-faint);
+}
+
+/* Pill rows scroll horizontally without showing a bar. */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Focus ring, consistent across every interactive element. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: pageFadeIn 0.3s ease forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
